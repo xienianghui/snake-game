@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生成图标</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .box {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid #e94560;
+        }
+        h2 { color: #e94560; margin-bottom: 20px; }
+        p { margin: 10px 0; color: #aaa; }
+        canvas { border: 1px solid #333; margin: 10px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🐍 贪吃蛇 App 图标生成器</h2>
+        <p>图标已自动下载，请将下载的 PNG 文件放到与 snake.html 同一目录下</p>
+        <canvas id="preview192" width="192" height="192"></canvas>
+        <canvas id="preview512" width="512" height="512"></canvas>
+    </div>
+    <script>
+        function drawIcon(canvas) {
+            const size = canvas.width;
+            const cx = canvas.getContext('2d');
+            cx.fillStyle = '#1a1a2e';
+            cx.fillRect(0, 0, size, size);
+            const body = size * 0.55;
+            const startY = size * 0.2;
+            for (let i = 0; i < 8; i++) {
+                const alpha = 1 - i * 0.1;
+                cx.fillStyle = `rgba(15, 52, 96, ${alpha})`;
+                const segSize = body * 0.13;
+                cx.fillRect(size * 0.5 - segSize / 2, startY + i * segSize * 1.2, segSize, segSize);
+            }
+            cx.fillStyle = '#0f3460';
+            const headSize = body * 0.15;
+            cx.fillRect(size * 0.5 - headSize / 2, startY - headSize * 0.3, headSize, headSize);
+            cx.fillStyle = '#fff';
+            cx.beginPath();
+            cx.arc(size * 0.5 - headSize * 0.25, startY - headSize * 0.3 + headSize * 0.35, headSize * 0.2, 0, Math.PI * 2);
+            cx.fill();
+            cx.beginPath();
+            cx.arc(size * 0.5 + headSize * 0.25, startY - headSize * 0.3 + headSize * 0.35, headSize * 0.2, 0, Math.PI * 2);
+            cx.fill();
+            cx.fillStyle = '#e94560';
+            cx.beginPath();
+            cx.arc(size * 0.72, size * 0.72, body * 0.16, 0, Math.PI * 2);
+            cx.fill();
+        }
+
+        [192, 512].forEach(size => {
+            const canvas = document.getElementById('preview' + size);
+            drawIcon(canvas);
+            const link = document.createElement('a');
+            link.download = 'icon-' + size + '.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    </script>
+</body>
+</html>
